@@ -1,0 +1,9 @@
+# Godot generated files
+.godot/
+
+# Export output
+build/
+
+# OS files
+.DS_Store
+Thumbs.db

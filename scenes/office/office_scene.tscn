@@ -1,0 +1,334 @@
+[gd_scene load_steps=8 format=3 uid="uid://office_scene"]
+
+[ext_resource type="Script" path="res://scripts/objects/character.gd" id="1_character"]
+[ext_resource type="Script" path="res://scripts/objects/trash_bin_interactable.gd" id="2_trashbin"]
+[ext_resource type="Script" path="res://scripts/objects/fan_obstacle.gd" id="3_fan"]
+
+[sub_resource type="Animation" id="Animation_idle"]
+resource_name = "idle"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 3), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_char"]
+_data = {
+"idle": SubResource("Animation_idle")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bin"]
+size = Vector2(90, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fan_wind"]
+size = Vector2(320, 160)
+
+[node name="OfficeScene" type="Node2D"]
+
+; --- BACKGROUND LAYERS ---
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.91, 0.91, 0.94, 1)
+z_index = 0
+
+[node name="Wall" type="ColorRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 500.0
+color = Color(0.87, 0.87, 0.91, 1)
+z_index = 0
+
+[node name="FloorStrip" type="ColorRect" parent="."]
+offset_top = 580.0
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.72, 0.66, 0.56, 1)
+z_index = 0
+
+; --- WINDOW (smaller, on wall) ---
+
+[node name="WindowFrame" type="ColorRect" parent="."]
+offset_left = 80.0
+offset_top = 60.0
+offset_right = 340.0
+offset_bottom = 280.0
+color = Color(0.5, 0.46, 0.40, 1)
+z_index = 1
+
+[node name="Window" type="ColorRect" parent="."]
+offset_left = 92.0
+offset_top = 72.0
+offset_right = 328.0
+offset_bottom = 268.0
+color = Color(0.72, 0.88, 0.98, 1)
+z_index = 2
+
+[node name="WindowDividerH" type="ColorRect" parent="."]
+offset_left = 92.0
+offset_top = 166.0
+offset_right = 328.0
+offset_bottom = 172.0
+color = Color(0.5, 0.46, 0.40, 1)
+z_index = 3
+
+[node name="WindowDividerV" type="ColorRect" parent="."]
+offset_left = 206.0
+offset_top = 72.0
+offset_right = 212.0
+offset_bottom = 268.0
+color = Color(0.5, 0.46, 0.40, 1)
+z_index = 3
+
+; --- CHARACTER (behind desk, z_index lower than desk) ---
+
+[node name="Character" type="Node2D" parent="." script=ExtResource("1_character")]
+position = Vector2(380, 390)
+z_index = 2
+
+[node name="Body" type="Polygon2D" parent="Character"]
+polygon = PackedVector2Array(-32, 0, 32, 0, 36, 90, 22, 140, -22, 140, -36, 90)
+color = Color(0.38, 0.52, 0.74, 1)
+
+[node name="Head" type="Polygon2D" parent="Character"]
+position = Vector2(0, -36)
+polygon = PackedVector2Array(-24, -28, 24, -28, 28, 0, 12, 26, -12, 26, -28, 0)
+color = Color(0.92, 0.76, 0.60, 1)
+
+[node name="Hair" type="Polygon2D" parent="Character"]
+position = Vector2(0, -36)
+polygon = PackedVector2Array(-24, -28, 24, -28, 20, -44, 0, -52, -20, -44)
+color = Color(0.28, 0.20, 0.13, 1)
+
+[node name="LeftArm" type="Polygon2D" parent="Character"]
+position = Vector2(-32, 18)
+rotation = 0.25
+polygon = PackedVector2Array(-9, 0, 9, 0, 11, 65, -11, 65)
+color = Color(0.38, 0.52, 0.74, 1)
+
+[node name="RightArm" type="Polygon2D" parent="Character"]
+position = Vector2(32, 18)
+rotation = -0.25
+polygon = PackedVector2Array(-9, 0, 9, 0, 11, 65, -11, 65)
+color = Color(0.38, 0.52, 0.74, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Character"]
+libraries = {
+"": SubResource("AnimationLibrary_char")
+}
+
+; --- DESK (in front of character) ---
+
+[node name="DeskLegs" type="ColorRect" parent="."]
+offset_left = 200.0
+offset_top = 560.0
+offset_right = 240.0
+offset_bottom = 620.0
+color = Color(0.48, 0.35, 0.22, 1)
+z_index = 3
+
+[node name="DeskLegs2" type="ColorRect" parent="."]
+offset_left = 920.0
+offset_top = 560.0
+offset_right = 960.0
+offset_bottom = 620.0
+color = Color(0.48, 0.35, 0.22, 1)
+z_index = 3
+
+[node name="DeskFront" type="ColorRect" parent="."]
+offset_left = 185.0
+offset_top = 545.0
+offset_right = 975.0
+offset_bottom = 565.0
+color = Color(0.52, 0.38, 0.24, 1)
+z_index = 4
+
+[node name="DeskTop" type="ColorRect" parent="."]
+offset_left = 180.0
+offset_top = 510.0
+offset_right = 980.0
+offset_bottom = 548.0
+color = Color(0.68, 0.52, 0.36, 1)
+z_index = 4
+
+; --- DESK ITEMS ---
+
+[node name="DeskItems" type="Node2D" parent="."]
+z_index = 5
+
+[node name="Monitor" type="ColorRect" parent="DeskItems"]
+offset_left = 430.0
+offset_top = 360.0
+offset_right = 730.0
+offset_bottom = 515.0
+color = Color(0.18, 0.18, 0.20, 1)
+
+[node name="MonitorScreen" type="ColorRect" parent="DeskItems"]
+offset_left = 442.0
+offset_top = 370.0
+offset_right = 718.0
+offset_bottom = 502.0
+color = Color(0.28, 0.52, 0.74, 1)
+
+[node name="MonitorStand" type="ColorRect" parent="DeskItems"]
+offset_left = 571.0
+offset_top = 514.0
+offset_right = 589.0
+offset_bottom = 512.0
+color = Color(0.18, 0.18, 0.20, 1)
+
+[node name="MonitorBase" type="ColorRect" parent="DeskItems"]
+offset_left = 548.0
+offset_top = 510.0
+offset_right = 612.0
+offset_bottom = 520.0
+color = Color(0.18, 0.18, 0.20, 1)
+
+[node name="Keyboard" type="ColorRect" parent="DeskItems"]
+offset_left = 430.0
+offset_top = 518.0
+offset_right = 680.0
+offset_bottom = 532.0
+color = Color(0.80, 0.80, 0.82, 1)
+
+[node name="PaperStack" type="ColorRect" parent="DeskItems"]
+offset_left = 700.0
+offset_top = 508.0
+offset_right = 790.0
+offset_bottom = 532.0
+color = Color(0.97, 0.97, 0.96, 1)
+
+[node name="PaperStack2" type="ColorRect" parent="DeskItems"]
+offset_left = 704.0
+offset_top = 500.0
+offset_right = 786.0
+offset_bottom = 510.0
+color = Color(0.95, 0.94, 0.92, 1)
+
+[node name="CoffeeMug" type="ColorRect" parent="DeskItems"]
+offset_left = 810.0
+offset_top = 494.0
+offset_right = 848.0
+offset_bottom = 532.0
+color = Color(0.68, 0.28, 0.18, 1)
+
+[node name="MugHandle" type="ColorRect" parent="DeskItems"]
+offset_left = 846.0
+offset_top = 502.0
+offset_right = 858.0
+offset_bottom = 522.0
+color = Color(0.68, 0.28, 0.18, 1)
+
+; --- FAN (sitting on desk, left side) ---
+
+[node name="Fan" type="Node2D" parent="." script=ExtResource("3_fan")]
+position = Vector2(260, 490)
+z_index = 5
+
+[node name="Base" type="ColorRect" parent="Fan"]
+offset_left = -18.0
+offset_top = 18.0
+offset_right = 18.0
+offset_bottom = 42.0
+color = Color(0.50, 0.50, 0.55, 1)
+
+[node name="Body" type="ColorRect" parent="Fan"]
+offset_left = -24.0
+offset_top = -8.0
+offset_right = 24.0
+offset_bottom = 20.0
+color = Color(0.62, 0.62, 0.66, 1)
+
+[node name="Blades" type="Node2D" parent="Fan"]
+
+[node name="Blade1" type="ColorRect" parent="Fan/Blades"]
+offset_left = -5.0
+offset_top = -34.0
+offset_right = 5.0
+offset_bottom = 0.0
+color = Color(0.76, 0.76, 0.80, 1)
+
+[node name="Blade2" type="ColorRect" parent="Fan/Blades"]
+offset_left = 0.0
+offset_top = -5.0
+offset_right = 34.0
+offset_bottom = 5.0
+color = Color(0.76, 0.76, 0.80, 1)
+
+[node name="Blade3" type="ColorRect" parent="Fan/Blades"]
+offset_left = -5.0
+offset_top = 0.0
+offset_right = 5.0
+offset_bottom = 34.0
+color = Color(0.76, 0.76, 0.80, 1)
+
+[node name="Blade4" type="ColorRect" parent="Fan/Blades"]
+offset_left = -34.0
+offset_top = -5.0
+offset_right = 0.0
+offset_bottom = 5.0
+color = Color(0.76, 0.76, 0.80, 1)
+
+[node name="FanHub" type="ColorRect" parent="Fan"]
+offset_left = -6.0
+offset_top = -6.0
+offset_right = 6.0
+offset_bottom = 6.0
+color = Color(0.42, 0.42, 0.46, 1)
+
+[node name="WindArea" type="Area2D" parent="Fan"]
+gravity_space_override = 1
+gravity_direction = Vector2(1, 0)
+gravity = 200.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fan/WindArea"]
+position = Vector2(160, 0)
+shape = SubResource("RectangleShape2D_fan_wind")
+
+; --- TRASH BIN (on floor, right of desk, large and obvious) ---
+
+[node name="TrashBin" type="Area2D" parent="." script=ExtResource("2_trashbin")]
+position = Vector2(1100, 600)
+input_pickable = true
+z_index = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrashBin"]
+shape = SubResource("RectangleShape2D_bin")
+
+[node name="BinBody" type="Polygon2D" parent="TrashBin"]
+polygon = PackedVector2Array(-32, -50, 32, -50, 42, 50, -42, 50)
+color = Color(0.45, 0.58, 0.48, 1)
+
+[node name="BinRim" type="ColorRect" parent="TrashBin"]
+offset_left = -38.0
+offset_top = -58.0
+offset_right = 38.0
+offset_bottom = -46.0
+color = Color(0.35, 0.46, 0.38, 1)
+
+[node name="BinLines" type="ColorRect" parent="TrashBin"]
+offset_left = -2.0
+offset_top = -44.0
+offset_right = 2.0
+offset_bottom = 46.0
+color = Color(0.38, 0.50, 0.42, 1)
+
+[node name="HoverIndicator" type="Label" parent="TrashBin"]
+offset_left = -80.0
+offset_top = -90.0
+offset_right = 80.0
+offset_bottom = -68.0
+visible = false
+text = "🗑 Click to play!"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.2, 0.5, 0.3, 1)
