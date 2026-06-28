@@ -1,9 +1,39 @@
-# Godot generated files
+# Godot
 .godot/
+*.import
+export.cfg
+export_presets.cfg.user
+.cache/
 
-# Export output
+# Build output
 build/
+dist/
+*.pck
+*.zip
 
-# OS files
+# IDE
+.vscode/
+.vs/
+*.swp
+*.swo
+*~
+.idea/
+
+# OS
 .DS_Store
 Thumbs.db
+*.tmp
+
+# Editor backups
+*.bak
+*.swp
+*~.nib
+
+# Local environment
+.env
+.env.local
+.cache
+
+# Node (if used for web serving)
+node_modules/
+package-lock.json
